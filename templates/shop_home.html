@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Shop Dashboard - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <!-- PlantGuard Unified Stylesheet -->
+    <link href="{% static 'css/plantguard.css' %}" rel="stylesheet">
+    
+    <style>
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            position: relative;
+        }
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-outline-danger {
+            z-index: 1000;
+            position: relative;
+        }
+        /* Add some top padding since we removed the header */
+        html, body {
+            height: 100%;
+        }
+        body {
+            padding-top: 20px;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .main-content {
+            flex: 1;
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Removed header as requested -->
+    
+    <div class="main-content">
+        <div class="container-xxl py-5">
+            <div class="container px-lg-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0 text-white">Shop Dashboard</h1>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'shop_profile' %}" class="profile-icon" title="View Profile">
+                                    <i class="fas fa-user"></i>
+                                </a>
+                                <a href="{% url 'logout' %}" class="btn btn-outline-light">
+                                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-white mb-5">Welcome, {{ user.shop.shop_name }}! Manage your shop efficiently.</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 mb-4">
+                                <a href="{% url 'categories' %}" class="text-decoration-none">
+                                    <div class="card menu-card bg-primary text-white">
+                                        <div class="card-body text-center py-5">
+                                            <i class="fas fa-tags fa-3x mb-3"></i>
+                                            <h5>View Categories</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-3 mb-4">
+                                <a href="{% url 'shop_view_all_plants' %}" class="text-decoration-none">
+                                    <div class="card menu-card bg-success text-white">
+                                        <div class="card-body text-center py-5">
+                                            <i class="fas fa-seedling fa-3x mb-3"></i>
+                                            <h5>Plant Management</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-3 mb-4">
+                                <a href="{% url 'shop_bookings' %}" class="text-decoration-none">
+                                    <div class="card menu-card bg-warning text-white">
+                                        <div class="card-body text-center py-5">
+                                            <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                                            <h5>View Bookings</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div class="col-md-6 col-lg-3 mb-4">
+                                <a href="{% url 'shop_reviews' %}" class="text-decoration-none">
+                                    <div class="card menu-card bg-info text-white">
+                                        <div class="card-body text-center py-5">
+                                            <i class="fas fa-star fa-3x mb-3"></i>
+                                            <h5>View Reviews</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure profile icon and logout button are clickable
+            const profileIcon = document.querySelector('.profile-icon');
+            const logoutButton = document.querySelector('.btn-outline-danger');
+            
+            if (profileIcon) {
+                profileIcon.style.cursor = 'pointer';
+            }
+            
+            if (logoutButton) {
+                logoutButton.style.cursor = 'pointer';
+            }
+        });
+    </script>
+</body>
+
+</html>

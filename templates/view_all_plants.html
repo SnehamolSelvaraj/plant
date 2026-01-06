@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>View Plants - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .main-content {
+            flex: 1;
+        }
+        .category-section {
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .plant-card {
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            min-width: 200px;
+            max-width: 200px;
+        }
+        .plant-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            position: relative;
+        }
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .price-tag {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2e7d32;
+            background: rgba(46, 125, 50, 0.1);
+            padding: 3px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        /* Enhanced cart button styles */
+        .btn-cart-enhanced {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .btn-cart-enhanced:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .btn-cart-enhanced:active {
+            transform: translateY(0);
+        }
+        /* Cart badge animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .cart-badge-animation {
+            animation: pulse 0.5s ease-in-out;
+        }
+        /* Cart button highlight */
+        @keyframes highlight {
+            0% { transform: scale(1); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 15px rgba(0,123,255,0.3); }
+            100% { transform: scale(1); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        }
+        .cart-button-highlight {
+            animation: highlight 1s ease-in-out;
+        }
+        h1, h2, p {
+            color: white;
+        }
+        .text-muted {
+            color: #e0e0e0 !important;
+        }
+        footer {
+            margin-top: auto;
+        }
+        .category-header {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .plants-container {
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .plants-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+        .plant-card-img {
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 2px solid #4caf50;
+        }
+        .card-body {
+            padding: 15px;
+        }
+        .plant-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000000; /* Black color for plant names */
+        }
+        .category-description {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: white;
+        }
+        .shop-name {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #000000; /* Black color for shop names */
+        }
+        .add-to-cart-btn {
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .horizontal-divider {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 40px 0;
+            border-radius: 1px;
+        }
+        /* Hide scrollbar but keep functionality */
+        .plants-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .plants-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .plants-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+        .plants-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        /* Consolidate all plants into one row across all categories */
+        .all-plants-container {
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 30px;
+        }
+        .all-plants-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+        /* Ensure all text inside plant cards is black for better readability */
+        .plant-card .card-title,
+        .plant-card .card-text,
+        .plant-card p,
+        .plant-card .text-muted,
+        .plant-card .plant-name,
+        .plant-card .price-tag,
+        .plant-card .small {
+            color: #000000 !important; /* Force black color for all text inside plant cards */
+        }
+        /* Override any conflicting styles */
+        .plant-card * {
+            color: #000000 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header removed as requested -->
+    {% csrf_token %}
+    
+    <div class="main-content">
+        <div class="container-xxl py-5">
+            <div class="container px-lg-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0">All Plants</h1>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'user_home' %}" class="btn btn-outline-light">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-5">Browse all plants organized by categories.</p>
+                        
+                        <!-- Combined plants row for all categories -->
+                        <div class="category-section">
+                            <div class="category-header">
+                                <h2 class="mb-0">All Plants</h2>
+                            </div>
+                            
+                            <div class="all-plants-container">
+                                <div class="all-plants-row">
+                                    {% for item in category_data %}
+                                        {% for plant in item.plants %}
+                                        <div class="plant-card">
+                                            {% if plant.image %}
+                                            <img src="{{ plant.image.url }}" class="card-img-top plant-card-img" alt="{{ plant.name }}">
+                                            {% else %}
+                                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center plant-card-img">
+                                                <i class="fas fa-seedling fa-2x text-muted"></i>
+                                            </div>
+                                            {% endif %}
+                                            <div class="card-body d-flex flex-column">
+                                                <h5 class="plant-name">{{ plant.name }}</h5>
+                                                <p class="text-muted small mb-2">{{ item.category.name }}</p>
+                                                <div class="mt-auto">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <span class="price-tag">₹{{ plant.price }}</span>
+                                                    </div>
+                                                    <button class="btn btn-success w-100 add-to-cart-btn" data-plant-id="{{ plant.id }}">
+                                                        <i class="fas fa-shopping-cart me-1"></i>Add
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    {% empty %}
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>No plants available.
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- View Cart Button at the bottom -->
+                        <div class="text-center mt-5 mb-4">
+                            <a href="{% url 'user_cart' %}" class="btn btn-primary btn-cart-enhanced btn-lg position-relative">
+                                <i class="fas fa-shopping-cart me-1"></i>View Cart
+                                {% if cart_count > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge-animation">
+                                    {{ cart_count }}
+                                    <span class="visually-hidden">items in cart</span>
+                                </span>
+                                {% endif %}
+                            </a>
+                            <p class="text-muted mt-2">Review your selected plants before checkout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure profile icon is clickable
+            const profileIcon = document.querySelector('.profile-icon');
+            if (profileIcon) {
+                profileIcon.style.cursor = 'pointer';
+            }
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plantId = this.getAttribute('data-plant-id');
+                    
+                    // Send AJAX request to add to cart
+                    fetch('{% url "add_to_cart" %}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                        },
+                        body: 'plant_id=' + plantId + '&quantity=1'
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Visual feedback
+                            const originalText = this.innerHTML;
+                            this.innerHTML = '<i class="fas fa-check me-1"></i>Added!';
+                            this.classList.remove('btn-success');
+                            this.classList.add('btn-secondary');
+                            
+                            // Reset after 2 seconds
+                            setTimeout(() => {
+                                this.innerHTML = originalText;
+                                this.classList.remove('btn-secondary');
+                                this.classList.add('btn-success');
+                            }, 2000);
+                            
+                            // Animate the cart button to draw attention
+                            const cartButton = document.querySelector('.btn-cart-enhanced');
+                            if (cartButton) {
+                                cartButton.classList.add('cart-button-highlight');
+                                setTimeout(() => {
+                                    cartButton.classList.remove('cart-button-highlight');
+                                }, 1000);
+                            }
+                        } else {
+                            alert('Error adding to cart: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error adding to cart. Please try again.');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

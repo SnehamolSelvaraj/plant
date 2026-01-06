@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}{% trans 'Page not found' %}{% endblock %}
+
+{% block content %}
+<div class="content-wrapper" style="padding: 40px; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto; background: var(--card-bg); border-radius: 15px; padding: 40px; box-shadow: 0 5px 20px var(--shadow); border: 1px solid var(--border);">
+        <div style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <h2 style="color: var(--primary-dark); margin-top: 0;">{% trans 'Page not found' %}</h2>
+        <p style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6;">
+            {% trans "We couldn't find the page you're looking for. It might have been moved, deleted, or you may have mistyped the address." %}
+        </p>
+        <div style="margin: 30px 0;">
+            <a href="{% url 'admin:index' %}" class="button" style="background: linear-gradient(to right, var(--primary), var(--primary-light)); color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block;">
+                <i class="fas fa-arrow-left"></i> {% trans 'Return to dashboard' %}
+            </a>
+        </div>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border);">
+            <p style="color: var(--text-light); font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> {% trans 'If you believe this is an error, please contact your system administrator.' %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

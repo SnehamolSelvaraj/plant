@@ -1,0 +1,427 @@
+/* PlantGuard Unified Stylesheet */
+
+/* Custom Green Theme Variables */
+:root {
+    --primary: #2e7d32;  /* Forest Green */
+    --primary-light: #4caf50;  /* Green */
+    --primary-lighter: #81c784;  /* Light Green */
+    --primary-dark: #1b5e20;  /* Dark Green */
+    --primary-darker: #0d3f1a;  /* Darker Green */
+    --secondary: #8bc34a;  /* Light Green */
+    --accent: #689f38;  /* Green Accent */
+    --light: #f1f8e9;  /* Light Greenish White */
+    --dark: #1b3e1f;  /* Very Dark Green */
+    --shop-color: #198754;  /* Bootstrap Success Green */
+    --user-color: #0d6efd;  /* Bootstrap Primary Blue */
+    --admin-color: #6f42c1;  /* Bootstrap Purple */
+}
+
+/* Base Styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Gradient Backgrounds */
+.gradient-bg {
+    background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 100%);
+}
+
+.light-gradient-bg {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Plant Pattern Overlay */
+.plant-pattern::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232e7d32' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.6;
+    z-index: -1;
+}
+
+/* Containers */
+.container-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.container-header {
+    background: linear-gradient(135deg, var(--shop-color) 0%, var(--user-color) 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* Buttons */
+.btn-rounded {
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-rounded:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-shop {
+    background-color: var(--shop-color);
+    border-color: var(--shop-color);
+    color: white;
+}
+
+.btn-user {
+    background-color: var(--user-color);
+    border-color: var(--user-color);
+    color: white;
+}
+
+.btn-admin {
+    background-color: var(--admin-color);
+    border-color: var(--admin-color);
+    color: white;
+}
+
+.btn-light-transparent {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.btn-light-transparent:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    color: white;
+}
+
+/* Role Buttons */
+.role-btn {
+    margin: 0 10px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    transition: all 0.3s;
+    background-color: #6c757d; /* Default gray color */
+    border-color: #6c757d;
+    color: white;
+    border: none;
+    min-width: 150px;
+}
+
+.role-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background-color: #5a6268; /* Darker gray on hover */
+    border-color: #545b62;
+}
+
+.role-btn.active {
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.5);
+}
+
+.role-btn.shop { 
+    background-color: var(--shop-color);
+    border-color: var(--shop-color); 
+}
+
+.role-btn.user { 
+    background-color: var(--user-color);
+    border-color: var(--user-color); 
+}
+
+.role-btn.admin { 
+    background-color: var(--admin-color);
+    border-color: var(--admin-color); 
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    font-weight: 600;
+}
+
+/* Forms */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.25rem rgba(104, 159, 56, 0.25);
+}
+
+/* Logo */
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    margin-right: 10px;
+}
+
+/* Navigation */
+.navbar-brand h1 {
+    font-weight: 700;
+}
+
+.navbar-brand small {
+    font-weight: 500;
+}
+
+/* Sections */
+.section-padding {
+    padding: 5rem 0;
+}
+
+.bg-light-transparent {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin: 2rem 0;
+    padding: 2rem 0;
+}
+
+/* Service Items */
+.service-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2.5rem 2rem !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-item::before {
+    content: '🌱';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    opacity: 0.2;
+    transition: all 0.3s ease;
+}
+
+.service-item:hover::before {
+    transform: rotate(15deg) scale(1.2);
+    opacity: 0.4;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.service-item i {
+    color: white;
+    background: linear-gradient(135deg, var(--accent), var(--primary-light));
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    font-size: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.service-item:hover i {
+    transform: translateY(-5px) rotate(5deg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Team Members */
+.team-member {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.team-member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.team-member img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.team-member:hover img {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.instructions {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.back-to-home {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-to-home a {
+    color: var(--shop-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-to-home a:hover {
+    text-decoration: underline;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    color: var(--shop-color);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* Form Containers */
+.form-container {
+    display: none;
+}
+
+.form-container.active {
+    display: block;
+}
+
+.registration-section, .login-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.form-section {
+    margin-top: 30px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .hero-header {
+        text-align: center;
+        padding: 100px 0 60px;
+    }
+    
+    .hero-header img {
+        margin-top: 2rem;
+    }
+    
+    .service-item, .team-member {
+        margin-bottom: 2rem;
+    }
+    
+    .role-btn {
+        margin: 5px;
+        min-width: 120px;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .container-header {
+        padding: 20px 15px;
+    }
+    
+    .logo {
+        font-size: 24px;
+    }
+    
+    .role-btn {
+        display: block;
+        margin: 10px auto;
+        width: 80%;
+    }
+    
+    .section-padding {
+        padding: 3rem 0;
+    }
+}

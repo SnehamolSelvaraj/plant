@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>About - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'header.html' %}
+    
+    <div class="container-xxl py-5">
+        <div class="container px-lg-5">
+            <div class="row g-5">
+                <div class="col-lg-12">
+                    <h1 class="mb-4">About PlantGuard</h1>
+                    <p>PlantGuard is an innovative solution designed to help farmers, gardeners, and agricultural professionals detect and manage plant diseases effectively. Our mission is to safeguard agriculture through cutting-edge AI technology.</p>
+                    
+                    <h2 class="mt-5 mb-3">Our Vision</h2>
+                    <p>We envision a world where crop loss due to diseases is minimized through early detection and proper intervention. By leveraging artificial intelligence and machine learning, we aim to provide accurate, fast, and reliable disease identification to ensure healthier plants and better yields.</p>
+                    
+                    <h2 class="mt-5 mb-3">How It Works</h2>
+                    <p>Our platform uses advanced image recognition technology to analyze photos of plant leaves and identify potential diseases. Users simply upload an image of an affected plant part, and our AI system will provide a diagnosis along with treatment recommendations.</p>
+                    
+                    <h2 class="mt-5 mb-3">Our Team</h2>
+                    <p>PlantGuard is developed by a team of passionate experts in plant pathology, artificial intelligence, and agricultural science. Together, we're working to revolutionize plant healthcare and contribute to food security worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

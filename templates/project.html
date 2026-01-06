@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Projects - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'header.html' %}
+    
+    <div class="container-xxl py-5">
+        <div class="container px-lg-5">
+            <div class="row g-5">
+                <div class="col-lg-12">
+                    <h1 class="mb-4">Our Projects</h1>
+                    <p>Discover the innovative projects we've developed to advance plant disease detection and agricultural technology.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <img src="{% static 'img/project-1.jpg' %}" class="card-img-top" alt="AI Disease Detection">
+                                <div class="card-body">
+                                    <h3 class="card-title">AI-Powered Disease Detection</h3>
+                                    <p class="card-text">Our flagship project uses deep learning algorithms to identify plant diseases from leaf images with over 95% accuracy. This system can detect more than 50 common plant diseases.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <img src="{% static 'img/project-2.jpg' %}" class="card-img-top" alt="Mobile Application">
+                                <div class="card-body">
+                                    <h3 class="card-title">Mobile Application Development</h3>
+                                    <p class="card-text">We've created a user-friendly mobile application that allows farmers to instantly diagnose plant diseases in the field. The app works offline and provides immediate treatment recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <img src="{% static 'img/project-3.jpg' %}" class="card-img-top" alt="IoT Integration">
+                                <div class="card-body">
+                                    <h3 class="card-title">IoT Sensor Integration</h3>
+                                    <p class="card-text">Our IoT-enabled sensors monitor environmental conditions like humidity, temperature, and soil moisture to predict disease outbreaks before they occur, enabling preventive measures.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <img src="{% static 'img/project-4.jpg' %}" class="card-img-top" alt="Data Analytics">
+                                <div class="card-body">
+                                    <h3 class="card-title">Agricultural Data Analytics</h3>
+                                    <p class="card-text">We collect and analyze vast amounts of agricultural data to identify patterns and trends in plant health, helping farmers make informed decisions about crop management.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

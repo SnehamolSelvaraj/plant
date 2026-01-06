@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Previous Orders - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .main-content {
+            flex: 1;
+        }
+        .order-card {
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        .order-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .order-item {
+            border-bottom: 1px solid #eee;
+            padding: 1rem 0;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            position: relative;
+        }
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .price-tag {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #198754;
+        }
+        .order-status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        h1, h5, h6, p {
+            color: white;
+        }
+        .text-muted {
+            color: #e0e0e0 !important;
+        }
+        footer {
+            margin-top: auto;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .card-header {
+            background-color: rgba(248, 249, 250, 0.9) !important;
+        }
+        /* Change text color inside order cards to black */
+        .order-card h5,
+        .order-card h6,
+        .order-card p,
+        .order-card .text-muted,
+        .order-card span,
+        .card-header h5,
+        .card-header small {
+            color: black !important;
+        }
+        /* Keep price tags in original color */
+        .price-tag {
+            color: #198754 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header removed as requested -->
+    
+    <div class="main-content">
+        <div class="container-xxl py-5">
+            <div class="container px-lg-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0">Previous Orders</h1>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'user_home' %}" class="btn btn-outline-light">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-5">View your order history and details.</p>
+                        
+                        {% if orders %}
+                        {% for order in orders %}
+                        <div class="card order-card">
+                            <div class="card-header bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-0">Order #{{ order.id }}</h5>
+                                        <small class="text-muted">{{ order.order_date|date:"F d, Y \a\t g:i A" }}</small>
+                                    </div>
+                                    <span class="order-status status-completed">{{ order.status }}</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                {% for item in order.items.all %}
+                                <div class="order-item">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-2">
+                                            {% if item.plant.image %}
+                                            <img src="{{ item.plant.image.url }}" class="img-fluid rounded" alt="{{ item.plant.name }}" style="height: 80px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 80px;">
+                                                <i class="fas fa-seedling fa-2x text-muted"></i>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-5">
+                                            <h6 class="mb-1">{{ item.plant.name }}</h6>
+                                            <p class="text-muted small mb-0">{{ item.plant.category.name }}</p>
+                                            <p class="text-muted small mb-0">{{ item.plant.category.shop.shop_name }}</p>
+                                        </div>
+                                        <div class="col-md-2 text-center">
+                                            <span>Qty: {{ item.quantity }}</span>
+                                        </div>
+                                        <div class="col-md-3 text-end">
+                                            <div class="price-tag">₹{{ item.price }}</div>
+                                            <div class="text-muted small">Total: ₹{{ item.total_price|floatformat:2 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                
+                                <div class="row mt-3 pt-3 border-top">
+                                    <div class="col-md-6">
+                                        <h6>Order Summary</h6>
+                                        <p class="text-muted small mb-1">{{ order.items.count }} item{% if order.items.count > 1 %}s{% endif %}</p>
+                                    </div>
+                                    <div class="col-md-6 text-end">
+                                        <h5 class="mb-0">Total: <span class="price-tag">₹{{ order.total_amount|floatformat:2 }}</span></h5>
+                                    </div>
+                                </div>
+                                
+                                <!-- Rating button -->
+                                <div class="row mt-3">
+                                    <div class="col-12 text-end">
+                                        <a href="{% url 'review_order' order.id %}" class="btn btn-success">
+                                            <i class="fas fa-star me-1"></i>Rate this Order
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-history fa-5x text-muted mb-4"></i>
+                            <h3>No Previous Orders</h3>
+                            <p class="text-muted mb-4">You haven't placed any orders yet.</p>
+                            <a href="{% url 'view_all_plants' %}" class="btn btn-primary">
+                                <i class="fas fa-seedling me-1"></i>Browse Plants
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure profile icon is clickable
+            const profileIcon = document.querySelector('.profile-icon');
+            if (profileIcon) {
+                profileIcon.style.cursor = 'pointer';
+            }
+        });
+    </script>
+</body>
+
+</html>

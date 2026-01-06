@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Shopping Cart - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .main-content {
+            flex: 1;
+        }
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        .cart-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            position: relative;
+        }
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #198754;
+        }
+        .item-total {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        h1, h5, p {
+            color: white;
+        }
+        .text-muted {
+            color: #e0e0e0 !important;
+        }
+        footer {
+            margin-top: auto;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        /* Change text color inside cart items and order summary to black */
+        .cart-item .card-title,
+        .cart-item .card-text,
+        .cart-item p,
+        .cart-item .text-muted,
+        .card .card-title,
+        .card .card-text,
+        .card p,
+        .card .text-muted,
+        .card h5 {
+            color: black !important;
+        }
+        .card-header h5 {
+            color: black !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header removed as requested -->
+    {% csrf_token %}
+    
+    <div class="main-content">
+        <div class="container-xxl py-5">
+            <div class="container px-lg-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0">Your Shopping Cart</h1>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'view_all_plants' %}" class="btn btn-outline-light">
+                                    <i class="fas fa-arrow-left me-1"></i>Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+                        
+                        {% if cart_items %}
+                        <div class="row">
+                            <div class="col-lg-8">
+                                {% for item in cart_items %}
+                                <div class="card mb-4 cart-item">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-3">
+                                                {% if item.plant.image %}
+                                                <img src="{{ item.plant.image.url }}" class="img-fluid rounded" alt="{{ item.plant.name }}" style="height: 150px; object-fit: cover;">
+                                                {% else %}
+                                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 150px;">
+                                                    <i class="fas fa-seedling fa-3x text-muted"></i>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5 class="card-title">{{ item.plant.name }}</h5>
+                                                <p class="text-muted mb-1">{{ item.plant.category.name }}</p>
+                                                <p class="text-muted small mb-2">{{ item.plant.category.shop.shop_name }}</p>
+                                                <div class="d-flex align-items-center">
+                                                    <span class="me-2">Quantity:</span>
+                                                    <div class="input-group" style="width: 120px;">
+                                                        <button class="btn btn-outline-secondary qty-btn" type="button" data-plant-id="{{ item.plant.id }}" data-action="decrease">-</button>
+                                                        <input type="number" class="form-control text-center qty-input" value="{{ item.quantity }}" min="1" data-plant-id="{{ item.plant.id }}" style="max-width: 50px;">
+                                                        <button class="btn btn-outline-secondary qty-btn" type="button" data-plant-id="{{ item.plant.id }}" data-action="increase">+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 text-end">
+                                                <div class="price-tag mb-2">₹{{ item.plant.price }}</div>
+                                                <div class="item-total mb-3">Total: ₹{{ item.item_total|floatformat:2 }}</div>
+                                                <div class="d-grid gap-2">
+                                                    <!-- Fixed the URL name from 'payment_page' to 'payment' -->
+                                                    <a href="{% url 'payment' %}?plant_ids={{ item.plant.id }}" class="btn btn-success">
+                                                        <i class="fas fa-shopping-bag me-1"></i>Buy Now
+                                                    </a>
+                                                    <button class="btn btn-outline-danger remove-item-btn" data-plant-id="{{ item.plant.id }}">
+                                                        <i class="fas fa-trash me-1"></i>Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Order Summary</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Items ({{ cart_items|length }})</span>
+                                            <span>₹{{ total_price|floatformat:2 }}</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span>Shipping</span>
+                                            <span>Free</span>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+                                            <span>Total</span>
+                                            <span>₹{{ total_price|floatformat:2 }}</span>
+                                        </div>
+                                        <div class="d-grid">
+                                            <!-- Fixed the URL name from 'payment_page' to 'payment' -->
+                                            <a href="{% url 'payment' %}" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-shopping-cart me-1"></i>Buy All
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+                            <h3>Your cart is empty</h3>
+                            <p class="text-muted mb-4">Looks like you haven't added any plants to your cart yet.</p>
+                            <a href="{% url 'view_all_plants' %}" class="btn btn-primary">
+                                <i class="fas fa-seedling me-1"></i>Browse Plants
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure profile icon is clickable
+            const profileIcon = document.querySelector('.profile-icon');
+            if (profileIcon) {
+                profileIcon.style.cursor = 'pointer';
+            }
+            
+            // Quantity adjustment functionality
+            const qtyButtons = document.querySelectorAll('.qty-btn');
+            const qtyInputs = document.querySelectorAll('.qty-input');
+            
+            // Handle quantity button clicks
+            qtyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plantId = this.getAttribute('data-plant-id');
+                    const action = this.getAttribute('data-action');
+                    const input = document.querySelector(`.qty-input[data-plant-id="${plantId}"]`);
+                    let quantity = parseInt(input.value);
+                    
+                    if (action === 'increase') {
+                        quantity++;
+                    } else if (action === 'decrease' && quantity > 1) {
+                        quantity--;
+                    }
+                    
+                    // Update input value
+                    input.value = quantity;
+                    
+                    // Update cart
+                    updateCart(plantId, quantity);
+                });
+            });
+            
+            // Handle direct input changes
+            qtyInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const plantId = this.getAttribute('data-plant-id');
+                    let quantity = parseInt(this.value);
+                    
+                    // Ensure minimum quantity of 1
+                    if (isNaN(quantity) || quantity < 1) {
+                        quantity = 1;
+                        this.value = 1;
+                    }
+                    
+                    // Update cart
+                    updateCart(plantId, quantity);
+                });
+            });
+            
+            // Update cart function
+            function updateCart(plantId, quantity) {
+                // Send AJAX request to update cart
+                fetch('{% url "add_to_cart" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    },
+                    body: `plant_id=${plantId}&quantity=${quantity}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Reload the page to reflect changes
+                        location.reload();
+                    } else {
+                        alert('Error updating cart: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error updating cart. Please try again.');
+                });
+            }
+            
+            // Remove from cart functionality
+            const removeButtons = document.querySelectorAll('.remove-item-btn');
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plantId = this.getAttribute('data-plant-id');
+                    
+                    // Confirm removal
+                    if (!confirm('Are you sure you want to remove this item from your cart?')) {
+                        return;
+                    }
+                    
+                    // Send AJAX request to remove from cart
+                    fetch('{% url "remove_from_cart" %}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                        },
+                        body: 'plant_id=' + plantId
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Reload the page to reflect changes
+                            location.reload();
+                        } else {
+                            alert('Error removing item: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error removing item. Please try again.');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

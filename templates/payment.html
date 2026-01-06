@@ -1,0 +1,519 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Payment - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .main-content {
+            flex: 1;
+        }
+        .payment-card {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .order-item {
+            transition: all 0.3s ease;
+        }
+        .order-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            position: relative;
+        }
+        .profile-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #198754;
+        }
+        .item-total {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        h1, h3, p {
+            color: white;
+        }
+        .text-muted {
+            color: #e0e0e0 !important;
+        }
+        footer {
+            margin-top: auto;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        /* Change text color inside payment cards to black */
+        .payment-card .card-title,
+        .payment-card .card-text,
+        .payment-card p,
+        .payment-card .text-muted,
+        .payment-card h3,
+        .payment-card h4,
+        .payment-card h5,
+        .payment-card span,
+        .payment-card label,
+        .payment-card input,
+        .payment-card .form-check-label {
+            color: black !important;
+        }
+        .card-header h3 {
+            color: black !important;
+        }
+        /* Ensure form inputs remain readable */
+        .form-control {
+            color: black !important;
+            background-color: white !important;
+        }
+        /* Keep price tags in original color */
+        .price-tag, .item-total {
+            color: #198754 !important;
+        }
+        /* Payment method buttons */
+        .payment-method-btn {
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 2px solid #dee2e6;
+        }
+        .payment-method-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .payment-method-btn.active {
+            background-color: #198754 !important;
+            border-color: #198754 !important;
+            color: white !important;
+            border: 2px solid #198754;
+        }
+        .payment-method-btn.active i,
+        .payment-method-btn.active div {
+            color: white !important;
+        }
+        /* Payment button */
+        .pay-button {
+            transition: all 0.3s ease;
+        }
+        .pay-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .pay-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        /* Payment method details */
+        .payment-method-details {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header removed as requested -->
+    
+    <div class="main-content">
+        <div class="container-xxl py-5">
+            <div class="container px-lg-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h1 class="mb-0">Payment</h1>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'user_cart' %}" class="btn btn-outline-light">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Cart
+                                </a>
+                            </div>
+                        </div>
+                        
+                        {% if cart_items %}
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="card payment-card">
+                                    <div class="card-header">
+                                        <h3 class="mb-0">Order Summary</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        {% for item in cart_items %}
+                                        <div class="card mb-3 order-item">
+                                            <div class="card-body">
+                                                <div class="row align-items-center">
+                                                    <div class="col-md-3">
+                                                        {% if item.plant.image %}
+                                                        <img src="{{ item.plant.image.url }}" class="img-fluid rounded" alt="{{ item.plant.name }}" style="height: 100px; object-fit: cover;">
+                                                        {% else %}
+                                                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100px;">
+                                                            <i class="fas fa-seedling fa-2x text-muted"></i>
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h5 class="card-title mb-1">{{ item.plant.name }}</h5>
+                                                        <p class="text-muted small mb-0">{{ item.plant.category.shop.shop_name }}</p>
+                                                        <p class="text-muted small mb-0">Qty: {{ item.quantity }}</p>
+                                                    </div>
+                                                    <div class="col-md-3 text-end">
+                                                        <div class="price-tag">₹{{ item.plant.price }}</div>
+                                                        <div class="item-total">₹{{ item.item_total|floatformat:2 }}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                        
+                                        <div class="border-top pt-3 mt-3">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Subtotal</span>
+                                                <span>₹{{ total_price|floatformat:2 }}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Shipping</span>
+                                                <span>Free</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-3">
+                                                <span>Tax</span>
+                                                <span>₹0.00</span>
+                                            </div>
+                                            <hr>
+                                            <div class="d-flex justify-content-between fw-bold fs-5">
+                                                <span>Total</span>
+                                                <span>₹{{ total_price|floatformat:2 }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card payment-card mt-4">
+                                    <div class="card-header">
+                                        <h3 class="mb-0">Payment Method</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Payment Method Selection -->
+                                        <div class="row mb-4">
+                                            <div class="col-md-6 mb-3">
+                                                <button type="button" class="btn btn-outline-primary w-100 payment-method-btn active" data-method="credit-card">
+                                                    <i class="fas fa-credit-card fa-2x mb-2"></i>
+                                                    <div>Credit/Debit Card</div>
+                                                </button>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <button type="button" class="btn btn-outline-primary w-100 payment-method-btn" data-method="upi">
+                                                    <i class="fas fa-mobile-alt fa-2x mb-2"></i>
+                                                    <div>UPI ID</div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <form id="paymentForm" method="post">
+                                            {% csrf_token %}
+                                            <input type="hidden" id="paymentMethod" name="payment_method" value="credit-card">
+                                            <!-- Payment Method Details -->
+                                            <div id="credit-card-details" class="payment-method-details">
+                                                <h4 class="mb-3">Credit/Debit Card</h4>
+                                                <p class="text-muted mb-4">Pay securely using your credit or debit card.</p>
+                                                <div class="mb-3">
+                                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                                    <input type="text" class="form-control" id="cardNumber" name="card_number" placeholder="1234 5678 9012 3456">
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="expiryDate" class="form-label">Expiry Date</label>
+                                                        <input type="text" class="form-control" id="expiryDate" name="expiry_date" placeholder="MM/YY">
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="cvv" class="form-label">CVV</label>
+                                                        <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123">
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="cardName" class="form-label">Cardholder Name</label>
+                                                    <input type="text" class="form-control" id="cardName" name="card_name" placeholder="John Doe">
+                                                </div>
+                                                <div class="form-check mb-4">
+                                                    <input class="form-check-input" type="checkbox" id="saveCard">
+                                                    <label class="form-check-label" for="saveCard">
+                                                        Save card for future purchases
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            
+                                            <div id="upi-details" class="payment-method-details d-none">
+                                                <h4 class="mb-3">UPI ID Payment</h4>
+                                                <p class="text-muted mb-4">Pay instantly using any UPI app like Google Pay, PhonePe, Paytm, etc.</p>
+                                                <div class="mb-3">
+                                                    <label for="upiId" class="form-label">UPI ID</label>
+                                                    <input type="text" class="form-control" id="upiId" name="upi_id" placeholder="mobile@upi">
+                                                    <div class="form-text">Enter your UPI ID (e.g., mobile@upi, username@bank)</div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <div class="form-text">
+                                                        <strong>Common UPI IDs:</strong><br>
+                                                        <span class="badge bg-light text-dark me-1">username@okhdfc</span>
+                                                        <span class="badge bg-light text-dark me-1">username@ybl</span>
+                                                        <span class="badge bg-light text-dark me-1">username@paytm</span>
+                                                        <span class="badge bg-light text-dark me-1">username@oksbi</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-grid">
+                                                <button type="submit" class="btn btn-success btn-lg pay-button">
+                                                    <i class="fas fa-lock me-1"></i>Pay ₹{{ total_price|floatformat:2 }}
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-circle fa-5x text-warning mb-4"></i>
+                            <h3>No items to purchase</h3>
+                            <p class="text-muted mb-4">There are no items in your cart to purchase.</p>
+                            <a href="{% url 'view_all_plants' %}" class="btn btn-primary">
+                                <i class="fas fa-seedling me-1"></i>Browse Plants
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure profile icon is clickable
+            const profileIcon = document.querySelector('.profile-icon');
+            if (profileIcon) {
+                profileIcon.style.cursor = 'pointer';
+            }
+            
+            // Payment method selection
+            const paymentMethodButtons = document.querySelectorAll('.payment-method-btn');
+            const paymentMethodDetails = document.querySelectorAll('.payment-method-details');
+            const payButton = document.querySelector('.pay-button');
+            
+            // Disable pay button initially
+            if (payButton) {
+                payButton.disabled = true;
+                // Initial check after a short delay to ensure DOM is ready
+                setTimeout(checkPaymentFields, 100);
+            } else {
+                // Retry if pay button not found initially
+                setTimeout(function() {
+                    const retryPayButton = document.querySelector('.pay-button');
+                    if (retryPayButton) {
+                        retryPayButton.disabled = true;
+                        setTimeout(checkPaymentFields, 100);
+                    }
+                }, 500);
+            }
+            
+            // Function to check if all required fields are filled for the selected payment method
+            function checkPaymentFields() {
+                const payButton = document.querySelector('.pay-button');
+                if (!payButton) return;
+                
+                // Get selected payment method
+                let method = '';
+                const activeButton = document.querySelector('.payment-method-btn.active');
+                if (activeButton) {
+                    method = activeButton.getAttribute('data-method');
+                } else {
+                    // Fallback to hidden field
+                    const paymentMethodField = document.getElementById('paymentMethod');
+                    if (paymentMethodField) {
+                        method = paymentMethodField.value;
+                    }
+                }
+                
+                if (method === 'credit-card') {
+                    // Credit card validation
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardName = document.getElementById('cardName').value;
+                    
+                    // Enable pay button only if all fields are filled
+                    if (cardNumber && expiryDate && cvv && cardName) {
+                        payButton.disabled = false;
+                    } else {
+                        payButton.disabled = true;
+                    }
+                } else if (method === 'upi') {
+                    // UPI ID validation
+                    const upiId = document.getElementById('upiId').value;
+                    
+                    // Enable pay button only if UPI ID is valid (contains @)
+                    if (upiId && upiId.includes('@')) {
+                        payButton.disabled = false;
+                    } else {
+                        payButton.disabled = true;
+                    }
+                }
+            }
+            
+            // Add input event listeners to payment fields
+            document.addEventListener('input', function(e) {
+                if (e.target.matches('#cardNumber, #expiryDate, #cvv, #cardName, #upiId')) {
+                    checkPaymentFields();
+                }
+            });
+            
+            paymentMethodButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    paymentMethodButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Hide all payment method details
+                    paymentMethodDetails.forEach(detail => detail.classList.add('d-none'));
+                    
+                    // Show selected payment method details
+                    const method = this.getAttribute('data-method');
+                    document.getElementById(method + '-details').classList.remove('d-none');
+                    
+                    // Update hidden payment method field
+                    const paymentMethodField = document.getElementById('paymentMethod');
+                    if (paymentMethodField) {
+                        paymentMethodField.value = method;
+                    }
+                    
+                    // Clear other fields when switching payment method
+                    const cardNumber = document.getElementById('cardNumber');
+                    const expiryDate = document.getElementById('expiryDate');
+                    const cvv = document.getElementById('cvv');
+                    const cardName = document.getElementById('cardName');
+                    const upiId = document.getElementById('upiId');
+                    
+                    if (method === 'upi') {
+                        cardNumber.value = '';
+                        expiryDate.value = '';
+                        cvv.value = '';
+                        cardName.value = '';
+                    }
+                    
+                    if (method === 'credit-card') {
+                        upiId.value = '';
+                    }
+                    
+                    // Check if fields are filled
+                    setTimeout(checkPaymentFields, 100);
+                });
+            });
+            
+            // Payment form submission
+            const paymentForm = document.getElementById('paymentForm');
+            if (paymentForm) {
+                paymentForm.addEventListener('submit', function (e) {
+                    const method = document.getElementById('paymentMethod').value;
+                    const payButton = document.querySelector('.pay-button');
+
+                    if (method === 'credit-card') {
+                        const cardNumber = document.getElementById('cardNumber');
+                        const expiryDate = document.getElementById('expiryDate');
+                        const cvv = document.getElementById('cvv');
+                        const cardName = document.getElementById('cardName');
+                        
+                        if (
+                            !cardNumber.value ||
+                            !expiryDate.value ||
+                            !cvv.value ||
+                            !cardName.value
+                        ) {
+                            e.preventDefault();
+                            alert('Please fill all card details');
+                            return;
+                        }
+                    }
+
+                    if (method === 'upi') {
+                        const upiId = document.getElementById('upiId').value;
+
+                        if (!upiId || !upiId.includes('@')) {
+                            e.preventDefault();
+                            alert('Enter a valid UPI ID');
+                            return;
+                        }
+                    }
+
+                    // simulate payment
+                    e.preventDefault();
+                    payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    payButton.disabled = true;
+
+                    setTimeout(() => {
+                        alert('Payment successful!');
+                        paymentForm.submit();
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

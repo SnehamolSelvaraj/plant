@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Shop Profile - Plant Disease Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <!-- PlantGuard Unified Stylesheet -->
+    <link href="{% static 'css/plantguard.css' %}" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232e7d32' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.6;
+            z-index: -1;
+        }
+        
+        /* Make main content flex to push footer to bottom */
+        .main-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: none;
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+        }
+        
+        .btn-outline-secondary, .btn-outline-danger {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline-secondary:hover, .btn-outline-danger:hover {
+            color: var(--primary-dark);
+        }
+        
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .form-control:disabled {
+            background-color: #f8f9fa;
+        }
+        
+        /* Footer styling */
+        footer {
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.2) !important;
+        }
+        
+        /* Text colors for better contrast */
+        h1, h2, h3, h4, h5, h6 {
+            color: white;
+        }
+        
+        .text-muted {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+        
+        label {
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg plant-pattern">
+    <!-- Removed header.html include -->
+    
+    <div class="main-wrapper">
+        <div class="main-content">
+            <div class="container-xxl py-5">
+                <div class="container px-lg-5">
+                    <div class="row g-5">
+                        <div class="col-lg-12">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h1 class="mb-0">Shop Profile</h1>
+                                <div class="d-flex gap-3">
+                                    <a href="{% url 'shop_home' %}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                                    </a>
+                                    <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+                                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-5">Manage your shop profile information.</p>
+                            
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <h3 class="mb-0"><i class="fas fa-user-edit me-2"></i>Profile Information</h3>
+                                </div>
+                                <div class="card-body">
+                                    <form method="POST" id="profileForm">
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="shopName" class="form-label">Shop Name</label>
+                                                <input type="text" class="form-control" id="shopName" name="shop_name" value="{{ shop.shop_name }}" disabled>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="ownerName" class="form-label">Owner Name</label>
+                                                <input type="text" class="form-control" id="ownerName" name="owner_name" value="{{ shop.owner_name }}" disabled>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="email" class="form-label">Email Address</label>
+                                                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" disabled>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="phone" class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="phone" name="phone_number" value="{{ shop.phone_number }}" disabled>
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <label for="shopDetails" class="form-label">Shop Details</label>
+                                                <textarea class="form-control" id="shopDetails" name="shop_details" rows="4" disabled>{{ shop.shop_details }}</textarea>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <label for="address" class="form-label">Address</label>
+                                                <textarea class="form-control" id="address" name="address" rows="3" disabled>{{ shop.address }}</textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <button type="button" class="btn btn-primary" id="editBtn">
+                                                <i class="fas fa-edit me-1"></i>Edit
+                                            </button>
+                                            <button type="submit" class="btn btn-success" id="saveBtn" style="display: none;">
+                                                <i class="fas fa-save me-1"></i>Save
+                                            </button>
+                                            <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+                                                <i class="fas fa-times me-1"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% include 'footer.html' %}
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const editBtn = document.getElementById('editBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const formInputs = document.querySelectorAll('#profileForm input, #profileForm textarea');
+            
+            editBtn.addEventListener('click', function() {
+                // Enable all form inputs
+                formInputs.forEach(input => {
+                    input.disabled = false;
+                });
+                
+                // Show save and cancel buttons, hide edit button
+                editBtn.style.display = 'none';
+                saveBtn.style.display = 'inline-block';
+                cancelBtn.style.display = 'inline-block';
+            });
+            
+            cancelBtn.addEventListener('click', function() {
+                // Reload the page to reset form values
+                location.reload();
+            });
+        });
+    </script>
+</body>
+
+</html>
